@@ -6,6 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="حاسبة البلوت حقتي" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#07261a" />
   <title>حاسبة البلوت حقتي</title>
   <style>
     :root {
@@ -606,13 +608,13 @@
       usScore: 0,
       themScore: 0,
       startScore: 0,
-      mode: "sun", // 'sun' | 'hokm'
-      buyer: "us", // 'us' | 'them'
-      dealer: "us", // 'us' | 'them'
+      mode: "sun",
+      buyer: "us",
+      dealer: "us",
       dealerAngle: 0,
       kaboot: false,
       projects: { sara: false, fifty: false, hundred: false, fourHundred: false, baloot: false },
-      numLang: "ar", // 'ar' | 'en'
+      numLang: "ar",
       theme: { ...PRESETS.green },
       activePreset: "green",
       history: []
@@ -944,6 +946,14 @@
 
     loadState();
     render();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
   </script>
 </body>
 </html>
